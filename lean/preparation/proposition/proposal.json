@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(A,B\\) be positive definite complex \\(n\\times n\\) matrices.",
+      "id": "complex-positive-definite-pairs",
+      "lean_fragment": "∀ (n : ℕ), 0 < n →\n    ∀ (A B : Matrix (Fin n) (Fin n) ℂ), A.PosDef → B.PosDef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X\\#_\\alpha Y &= X^{1/2}(X^{-1/2}YX^{-1/2})^\\alpha X^{1/2},\n\\qquad \\#=\\#_{1/2},\\\\",
+      "id": "spectral-powers-and-geometric-mean",
+      "lean_fragment": "cfc (fun t : ℝ => t ^ r) A\n\n/-- Hiai's weighted geometric mean, equation (2.1). -/\nnoncomputable def HiaiProblem35.geometric {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) (α : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  HiaiProblem35.matrixPower A (1 / 2) *\n    HiaiProblem35.matrixPower\n      (HiaiProblem35.matrixPower A (-1 / 2) * B * HiaiProblem35.matrixPower A (-1 / 2)) α *\n    HiaiProblem35.matrixPower A (1 / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_\\alpha(X,Y)&=(X^{-1}\\#Y)^\\alpha X(X^{-1}\\#Y)^\\alpha,\\\\\nSG_{\\alpha,p}(A,B)&=F_\\alpha(A^p,B^p)^{1/p},\\\\",
+      "id": "spectral-geometric-mean",
+      "lean_fragment": "let T := HiaiProblem35.matrixPower (HiaiProblem35.geometric A⁻¹ B (1 / 2)) α\n  T * A * T\n\n/-- The quasi-extension of the spectral geometric mean, equation (2.4). -/\nnoncomputable def HiaiProblem35.SG {n : ℕ} (α p : ℝ) (A B : Matrix (Fin n) (Fin n) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  HiaiProblem35.matrixPower\n    (HiaiProblem35.spectralGeometric (HiaiProblem35.matrixPower A p) (HiaiProblem35.matrixPower B p) α)\n    (1 / p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_{\\alpha,q}(A,B)&=\\bigl(A^{(1-\\alpha)q/2}B^{\\alpha q}A^{(1-\\alpha)q/2}\\bigr)^{1/q}.",
+      "id": "renyi-sandwich",
+      "lean_fragment": "CFC.rpow (CFC.rpow A ((1 - α) * q / 2) * CFC.rpow B (α * q) *\n    CFC.rpow A ((1 - α) * q / 2)) (1 / q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each \\(\\alpha>1\\), does \\[SG_{\\alpha,p}(A,B)\\prec_{\\log} R_{\\alpha,q}(A,B)\\] hold for every \\(p,q>0\\), in every dimension \\(n\\geq1\\) and for all such \\(A,B\\)?",
+      "id": "unrestricted-comparison",
+      "lean_fragment": "∀ (α p q : ℝ), 1 < α → 0 < p → 0 < q →\n    ∀ (n : ℕ), 0 < n →\n    ∀ (A B : Matrix (Fin n) (Fin n) ℂ), A.PosDef → B.PosDef →\n    ∀ (hS : (HiaiProblem35.SG α p A B).IsHermitian)\n      (hR : (HiaiProblem35.R α q A B).IsHermitian),\n      HiaiProblem35.LogMajorized (HiaiProblem35.SG α p A B) (HiaiProblem35.R α q A B) hS hR",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\prod_{i=1}^{k}\\lambda_i(X)\\leq\\prod_{i=1}^{k}\\lambda_i(Y)\\quad(1\\leq k\\leq n),\\qquad \\det X=\\det Y.\\]\nThe eigenvalues \\(\\lambda_i\\) are listed in decreasing order with multiplicity.",
+      "id": "log-majorization",
+      "lean_fragment": "(∀ (k : ℕ) (hk : k ≤ Fintype.card (Fin n)),\n    (∏ i : Fin k, hX.eigenvalues₀ (Fin.castLE hk i)) ≤\n      ∏ i : Fin k, hY.eigenvalues₀ (Fin.castLE hk i)) ∧ X.det = Y.det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Matrix powers are real spectral powers.",
+      "id": "spectral-power-convention",
+      "lean_fragment": "noncomputable def HiaiProblem35.matrixPower {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (r : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  cfc (fun t : ℝ => t ^ r) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The positive definite formulation is equivalent to the formulation for positive semidefinite \\(A,B\\) with \\(s(A)\\geq s(B)\\), by the continuity along \\(A+\\varepsilon I,B+\\varepsilon I\\) in Proposition 2.1(2), where \\(s\\) is the support projection.",
+      "id": "positive-definite-restriction",
+      "lean_fragment": "∀ (n : ℕ), 0 < n →\n    ∀ (A B : Matrix (Fin n) (Fin n) ℂ), A.PosDef → B.PosDef →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7a3cb3b272ebb6dc6262bba14b7974cd40890701",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full comparison through the ordered eigenvalue products and determinant equality. Restricting to the largest eigenvalue in dimension two connects its negation to the fixed TrureTuring result.",
+      "credit": "Fumio Hiai posed Problem 3.5 and proved the sufficient range p ≤ αq in Theorem 3.4(1) of arXiv:2510.04691v3. The fixed TrureTuring public theorem result refutes the two-dimensional largest-eigenvalue assertion at α = 2, p = 3 and q = 1. Its private lemma constructs such witnesses for each α > 1, q > 0 and p > αq.",
+      "motivation": "Hiai asks whether the log-majorization by the Rényi mean holds for all positive powers when the common weight exceeds one. Theorem 3.4(1) proves the comparison for p ≤ αq.",
+      "statement": "Let \\(A,B\\) be positive definite complex \\(n\\times n\\) matrices. Define\n\\[\n\\begin{aligned}\nX\\#_\\alpha Y &= X^{1/2}(X^{-1/2}YX^{-1/2})^\\alpha X^{1/2},\n\\qquad \\#=\\#_{1/2},\\\\\nF_\\alpha(X,Y)&=(X^{-1}\\#Y)^\\alpha X(X^{-1}\\#Y)^\\alpha,\\\\\nSG_{\\alpha,p}(A,B)&=F_\\alpha(A^p,B^p)^{1/p},\\\\\nR_{\\alpha,q}(A,B)&=\\bigl(A^{(1-\\alpha)q/2}B^{\\alpha q}A^{(1-\\alpha)q/2}\\bigr)^{1/q}.\n\\end{aligned}\n\\]\nFor each \\(\\alpha>1\\), does \\[SG_{\\alpha,p}(A,B)\\prec_{\\log} R_{\\alpha,q}(A,B)\\] hold for every \\(p,q>0\\), in every dimension \\(n\\geq1\\) and for all such \\(A,B\\)? Here \\(X\\prec_{\\log}Y\\) means\n\\[\\prod_{i=1}^{k}\\lambda_i(X)\\leq\\prod_{i=1}^{k}\\lambda_i(Y)\\quad(1\\leq k\\leq n),\\qquad \\det X=\\det Y.\\]\nThe eigenvalues \\(\\lambda_i\\) are listed in decreasing order with multiplicity.",
+      "title": "Hiai’s Problem 3.5 on log-majorization of the spectral geometric mean by the Rényi mean"
+    },
+    "zh": {
+      "contribution": "冻结目标以有序特征值的前缀乘积和行列式相等表达全维比较。取二维且只比较最大特征值，就能用固定的 TrureTuring 声明推出原命题的否定。",
+      "credit": "Fumio Hiai 在 arXiv:2510.04691v3 的 Problem 3.5 提出全称比较，并在 Theorem 3.4(1) 给出 p ≤ αq 的充分性。固定版本的 TrureTuring 公开定理 result 用 α = 2、p = 3、q = 1 的二维反例否证最大特征值比较。该模块的私有引理为每组 α > 1、q > 0、p > αq 提供反例。",
+      "motivation": "Hiai 问共同权重 α 大于 1 时，谱几何均值是否对所有正幂参数都被 Rényi 均值对数主序化。论文 Theorem 3.4(1) 已证明 p ≤ αq 的情形。",
+      "statement": "设 \\(A,B\\) 为 \\(n\\times n\\) 复正定矩阵。定义\n\\[\n\\begin{aligned}\nX\\#_\\alpha Y &= X^{1/2}(X^{-1/2}YX^{-1/2})^\\alpha X^{1/2},\n\\qquad \\#=\\#_{1/2},\\\\\nF_\\alpha(X,Y)&=(X^{-1}\\#Y)^\\alpha X(X^{-1}\\#Y)^\\alpha,\\\\\nSG_{\\alpha,p}(A,B)&=F_\\alpha(A^p,B^p)^{1/p},\\\\\nR_{\\alpha,q}(A,B)&=\\bigl(A^{(1-\\alpha)q/2}B^{\\alpha q}A^{(1-\\alpha)q/2}\\bigr)^{1/q}.\n\\end{aligned}\n\\]\n对于每个 \\(\\alpha>1\\)，下列对数主序关系\\[SG_{\\alpha,p}(A,B)\\prec_{\\log} R_{\\alpha,q}(A,B)\\]是否对所有 \\(p,q>0\\)、所有维数 \\(n\\geq1\\) 和所有这样的 \\(A,B\\) 成立？这里 \\(X\\prec_{\\log}Y\\) 表示\n\\[\\prod_{i=1}^{k}\\lambda_i(X)\\leq\\prod_{i=1}^{k}\\lambda_i(Y)\\quad(1\\leq k\\leq n),\\qquad \\det X=\\det Y.\\]\n特征值 \\(\\lambda_i\\) 按非增顺序排列并计重数。",
+      "title": "Hiai 问题 3.5：谱几何均值与 Rényi 均值的对数主序"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-080817-9389-HiaiSpectralGeometricRenyi",
+  "review_scope": {
+    "boundary_cases": "The inequalities α > 1, p > 0 and q > 0 are strict, and n = 1 is included. The empty eigenvalue product added by k = 0 is 1 on both sides. The k = n product is fixed by the determinant equality.",
+    "correspondence": {
+      "conclusion": "For every such choice, each product of the k largest eigenvalues of SG is at most the corresponding product for R for 1 ≤ k ≤ n, and the determinants agree.",
+      "correspondence": "The exact frozen README records the spectral powers, bounds, direction, determinant condition and passage from positive definite pairs to support-ordered positive semidefinite pairs. The exact Lean target uses those powers and all positive finite dimensions. Proposition 2.1(2) and continuity of ordered Hermitian eigenvalues and the determinant justify the domain equivalence.",
+      "definitions": "Section 2 equations (2.1), (2.3), (2.4) and (2.7) give the weighted geometric mean, the weighted spectral geometric mean and its quasi-extension, and the Rényi mean. Section 2, p. 7 gives the ordered eigenvalue products and determinant equality.",
+      "hypotheses": "One real α > 1 is shared by the two means. The independent real p and q are positive. The finite dimension n is positive and A, B are complex positive definite matrices. Positivity supplies both Hermitian witnesses.",
+      "reviewer": "site-review-_AWBCH-F0I0DS2LlklBPLofegITYorpn2qkCPbMr-R0",
+      "scope": "Hiai poses the unrestricted comparison and gives the sufficient range p ≤ αq in Theorem 3.4(1). Theorem 3.4(2) handles the reverse comparison. The fixed TrureTuring theorem refutes the unrestricted top-eigenvalue consequence. Problem 3.20 concerns a different right-hand mean, LE.",
+      "source_statement": "Fumio Hiai, arXiv:2510.04691v3, §3.1, Problem 3.5, p. 13, asks about SG on the left and R on the right for α > 1 and all p, q > 0. Section 6(1) confirms the quantification over all matrix pairs."
+    },
+    "dependencies": "The target imports Mathlib for the matrix inverse, continuous functional calculus, sorted Hermitian eigenvalues, finite products and determinant. Proposition 2.1(2) supplies the source-domain extension. The separate Solution.lean cites TrureTuring at 837f9c718ae0607cf45876459311ba4677717d22.",
+    "domains": "Real α, p and q and pairs of positive definite complex matrices indexed by Fin n, for every n ≥ 1. Positive definite pairs have full support. The comparison extends to the source domain of semidefinite pairs with s(A) ≥ s(B).",
+    "nonvacuity": "For any n ≥ 1, the pair A = B = I is admissible, and both outputs are I. Every admissible pair gives positive definite outputs by positive spectral powers and invertible congruences, so the Hermitian proof arguments exist on the entire domain.",
+    "preparer": "site-publication-7a3cb3b272ebb6dc6262bba14b7974cd40890701",
+    "reviewer": "site-review-_AWBCH-F0I0DS2LlklBPLofegITYorpn2qkCPbMr-R0",
+    "source_sha256": "deae509654bbb33a2e2fa23795197cd4bad597edac98caa3e4fe1332614dd2d4",
+    "target_digest": "f11830397315c18e1f3918a25fddb27ead4768baacfe3e3b68d43a4dd415c020"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fumio Hiai"
+    ],
+    "locator": "§3.1, Problem 3.5, p. 13. Definitions in §2, Eqs. (2.1), (2.3), (2.4), (2.7), p. 4. Log-majorization in §2, p. 7.",
+    "path": "README.md",
+    "prior_credit": "Hiai poses the unrestricted comparison in Problem 3.5 and proves the sufficient range p ≤ αq in Theorem 3.4(1). TrureTuring constructs positive definite complex 2 × 2 counterexamples for every p > αq with α > 1 and q > 0. Its public theorem refutes the unrestricted comparison using the k = 1 inequality at α = 2, p = 3, q = 1.",
+    "revision": "7a3cb3b272ebb6dc6262bba14b7974cd40890701",
+    "sha256": "deae509654bbb33a2e2fa23795197cd4bad597edac98caa3e4fe1332614dd2d4"
+  },
+  "source_digest": "deae509654bbb33a2e2fa23795197cd4bad597edac98caa3e4fe1332614dd2d4",
+  "sources": {
+    "README.md": {
+      "sha256": "deae509654bbb33a2e2fa23795197cd4bad597edac98caa3e4fe1332614dd2d4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\nopen Matrix\n\n\n/-- The real spectral power of a positive definite complex matrix. -/\nnoncomputable def HiaiProblem35.matrixPower {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (r : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  cfc (fun t : ℝ => t ^ r) A\n\n/-- Hiai's weighted geometric mean, equation (2.1). -/\nnoncomputable def HiaiProblem35.geometric {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) (α : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  HiaiProblem35.matrixPower A (1 / 2) *\n    HiaiProblem35.matrixPower\n      (HiaiProblem35.matrixPower A (-1 / 2) * B * HiaiProblem35.matrixPower A (-1 / 2)) α *\n    HiaiProblem35.matrixPower A (1 / 2)\n\n/-- Hiai's weighted spectral geometric mean, equation (2.3). -/\nnoncomputable def HiaiProblem35.spectralGeometric {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) (α : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  let T := HiaiProblem35.matrixPower (HiaiProblem35.geometric A⁻¹ B (1 / 2)) α\n  T * A * T\n\n/-- The quasi-extension of the spectral geometric mean, equation (2.4). -/\nnoncomputable def HiaiProblem35.SG {n : ℕ} (α p : ℝ) (A B : Matrix (Fin n) (Fin n) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  HiaiProblem35.matrixPower\n    (HiaiProblem35.spectralGeometric (HiaiProblem35.matrixPower A p) (HiaiProblem35.matrixPower B p) α)\n    (1 / p)\n\n/-- Hiai's Rényi mean, equation (2.7). -/\nnoncomputable def HiaiProblem35.R {n : ℕ} (α q : ℝ) (A B : Matrix (Fin n) (Fin n) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  CFC.rpow (CFC.rpow A ((1 - α) * q / 2) * CFC.rpow B (α * q) *\n    CFC.rpow A ((1 - α) * q / 2)) (1 / q)\n\n/-- Log-majorization compares products of the largest eigenvalues and fixes the determinant. -/\nnoncomputable def HiaiProblem35.LogMajorized {n : ℕ} (X Y : Matrix (Fin n) (Fin n) ℂ)\n    (hX : X.IsHermitian) (hY : Y.IsHermitian) : Prop :=\n  (∀ (k : ℕ) (hk : k ≤ Fintype.card (Fin n)),\n    (∏ i : Fin k, hX.eigenvalues₀ (Fin.castLE hk i)) ≤\n      ∏ i : Fin k, hY.eigenvalues₀ (Fin.castLE hk i)) ∧ X.det = Y.det\n\n/-- Hiai's Problem 3.5, in its positive definite formulation. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (α p q : ℝ), 1 < α → 0 < p → 0 < q →\n    ∀ (n : ℕ), 0 < n →\n    ∀ (A B : Matrix (Fin n) (Fin n) ℂ), A.PosDef → B.PosDef →\n    ∀ (hS : (HiaiProblem35.SG α p A B).IsHermitian)\n      (hR : (HiaiProblem35.R α q A B).IsHermitian),\n      HiaiProblem35.LogMajorized (HiaiProblem35.SG α p A B) (HiaiProblem35.R α q A B) hS hR\n",
+    "state": "preparing",
+    "target_digest": "f11830397315c18e1f3918a25fddb27ead4768baacfe3e3b68d43a4dd415c020"
+  },
+  "target_id": "proposition"
+}

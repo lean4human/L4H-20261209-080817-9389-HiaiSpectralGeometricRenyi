@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target includes one-dimensional complex matrices and starts the dimension quantifier at one.",
+      "clause": "complex-positive-definite-pairs",
+      "conclusion": "Every eligible pair in every positive dimension enters the comparison.",
+      "definitions": "Matrix (Fin n) (Fin n) ℂ represents the square complex matrices, and Matrix.PosDef is Hermitian positive definiteness.",
+      "dependencies": "Mathlib supplies Matrix, Fin and Matrix.PosDef. Proposition 2.1(2) gives the extension by regularization.",
+      "hypotheses": "Both A and B must be positive definite. Full support then gives s(A) = s(B) = I.",
+      "nonvacuity": "The identity matrix is positive definite in each positive finite dimension, so valid pairs exist.",
+      "quantifiers": "Every positive natural dimension is quantified, followed by every pair of matrices in that dimension.",
+      "scope_and_credit": "Hiai fixes the complex domain in §2, pp. 3–5, and uses the finite-dimensional comparison in Problem 3.5, p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The negative half-power is well-defined on the strictly positive spectrum. The unweighted mean uses the exact weight 1/2.",
+      "clause": "spectral-powers-and-geometric-mean",
+      "conclusion": "The geometric mean implements Hiai’s formula with the same left base and the same order of matrix factors.",
+      "definitions": "Real CFC applies t ↦ t^r to the matrix spectrum. The geometric mean conjugates B by A^(-1/2), raises that core to α and conjugates by A^(1/2).",
+      "dependencies": "Mathlib’s real continuous functional calculus supplies spectral powers, and matrix multiplication supplies the two congruences.",
+      "hypotheses": "With positive definite inputs, all spectra undergoing real powers are positive, including the congruence core.",
+      "nonvacuity": "For positive scalar inputs x and y the formula gives x^(1−α)y^α. On identity inputs its value is the identity.",
+      "quantifiers": "In any admissible dimension the spectral power uses a real exponent, including each exponent in the geometric mean.",
+      "scope_and_credit": "The weighted geometric mean is Hiai’s equation (2.1), p. 4. The fixed upstream mpow and wgm use the same expressions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = 1 the quasi-extension gives Fα itself. The geometric mean inside T always uses weight 1/2.",
+      "clause": "spectral-geometric-mean",
+      "conclusion": "The output is precisely the ordinary SG of equation (2.4) and is positive definite by invertible congruence and spectral powers.",
+      "definitions": "The same transition T = (X⁻¹ # Y)^α appears on both sides of X. The quasi-extension takes the 1/p power after that multiplication.",
+      "dependencies": "The target uses the preceding matrixPower and geometric definitions and Mathlib’s matrix inverse. The upstream SG unfolds to the same expression.",
+      "hypotheses": "Positive definiteness makes the inverse of X an ordinary matrix inverse and makes T invertible. The real p is strictly positive.",
+      "nonvacuity": "On A = B = I each input power and the transition T is I, so the output is I for all allowed α and p.",
+      "quantifiers": "For each eligible α and p and every eligible pair, SG applies F with weight α to A^p and B^p.",
+      "scope_and_credit": "The two formulas are Hiai’s equations (2.3) and (2.4), p. 4. The tilde variant has its own equations (2.5) and (2.6).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The choice q = 1 removes the outside power while retaining both equal sandwich exponents.",
+      "clause": "renyi-sandwich",
+      "conclusion": "The sandwich is positive definite and its 1/q power gives the right-hand mean in the source comparison.",
+      "definitions": "The inner factor B^(αq) lies between two copies of A^((1−α)q/2), and the outside power is 1/q.",
+      "dependencies": "Mathlib CFC.rpow is the spectral real power on positive definite matrices. SharpWeightedLin.hiaiRMean has the same syntax after renaming its power parameter.",
+      "hypotheses": "The α > 1 and q > 0 hypotheses give a negative sandwich exponent. Positive definiteness of A makes that power well-defined and invertible.",
+      "nonvacuity": "For identity inputs every power is I. Congruence by the invertible power of A gives a positive definite core for all allowed inputs.",
+      "quantifiers": "For each allowed common α and independent positive q, the Rényi mean is evaluated on the same pair A, B.",
+      "scope_and_credit": "Hiai defines the Rényi mean in equation (2.7), p. 4. Problem 3.5 places it on the right of SG.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes p = αq and p > αq. The cases α = 1, p = 0 and q = 0 lie outside the stated range.",
+      "clause": "unrestricted-comparison",
+      "conclusion": "The positive target asserts unrestricted forward log-majorization. The separate solution derives its negation from the failure of the first inequality.",
+      "definitions": "HiaiProblem35.LogMajorized compares SG at power p on the left with R at power q on the right.",
+      "dependencies": "The target uses the preceding definitions and proof-indexed Hermitian eigenvalues. The separate proof takes n = 2 and k = 1 to derive the upstream claim.",
+      "hypotheses": "The hypotheses are α > 1, p > 0, q > 0, n ≥ 1 and positive definite A, B. The Hermitian arguments exist for both positive definite outputs.",
+      "nonvacuity": "The admissible parameters include (α,p,q) = (2,3,1) with positive definite complex pairs in dimension two.",
+      "quantifiers": "The target universally quantifies α, p, q, n and A, B, with the same α on the two sides and independent p and q.",
+      "scope_and_credit": "Problem 3.5, p. 13 poses the unrestricted comparison. Hiai proves p ≤ αq sufficient in Theorem 3.4(1). TrureTuring provides the later counterexample result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 both products equal 1. At k = 1 the comparison is of the largest eigenvalues. At k = n the determinant equality makes the full products equal.",
+      "clause": "log-majorization",
+      "conclusion": "Every left prefix product is at most the right product of equal length, and the total products match through determinant equality.",
+      "definitions": "Mathlib eigenvalues₀ indexes the antitone list with multiplicity. Fin.castLE embeds the first k entries, and the final conjunct compares the matrix determinants.",
+      "dependencies": "Mathlib supplies eigenvalues₀ and its antitone property, the identity between determinant and product of eigenvalues, and Fin-indexed products.",
+      "hypotheses": "The means are positive definite and hence Hermitian. The proof arguments select the Hermitian eigenvalue definition and are proof-irrelevant.",
+      "nonvacuity": "In every positive dimension k = 1 occurs. Dimension two includes a substantive first prefix inequality alongside the determinant condition.",
+      "quantifiers": "At each eligible pair the target requires all k from zero to n and one determinant equality. The source requires the positive k among those indices.",
+      "scope_and_credit": "The definition is Hiai’s log-majorization in §2, p. 7. The fixed TrureTuring public theorem refutes the necessary k = 1 comparison in dimension two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strictly positive spectra give ordinary negative powers. The source handles singular inputs via its separate support convention.",
+      "clause": "spectral-power-convention",
+      "conclusion": "Both representations act by the stated real power on each eigenvalue and preserve the eigenspaces on positive definite inputs.",
+      "definitions": "Real CFC with the scalar map t ↦ t^r gives the spectral power. For the Rényi mean, CFC.rpow gives that same power on the positive definite domain.",
+      "dependencies": "Mathlib’s real CFC and CFC.rpow_eq_cfc_real give the relationship between the two power representations on these matrices.",
+      "hypotheses": "Every matrix to which a power is applied in the target means has strictly positive eigenvalues on the allowed inputs.",
+      "nonvacuity": "Positive definite identity matrices have nonempty positive spectrum in the allowed dimensions and map to themselves at every real exponent.",
+      "quantifiers": "All exponents in the means are real, including the inverse square root exponent and the outside reciprocal powers.",
+      "scope_and_credit": "Hiai sets the power conventions in §2, pp. 3–5. The fixed upstream SpectralPower.mpow and SharpWeightedLin.hiaiRMean supply the identical terms used by the proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The regularization covers singular matrices, including B = 0 when admissible, via the limit ε ↓ 0.",
+      "clause": "positive-definite-restriction",
+      "conclusion": "Every ordered eigenvalue product and determinant passes to the limit. The converse follows because all positive definite pairs belong to the source domain.",
+      "definitions": "The support projection s(A) projects onto the range of A. The source means at a support-ordered pair are the limits of the means on regularized pairs.",
+      "dependencies": "This correspondence uses Proposition 2.1(2), continuity of ordered Hermitian eigenvalues in fixed dimension, and continuity of determinant and finite products.",
+      "hypotheses": "The hypothesis s(A) ≥ s(B) is the common source domain at α > 1. Adding εI to both matrices gives positive definite inputs for each ε > 0.",
+      "nonvacuity": "Every identity pair belongs to both domains. Every semidefinite pair in the source domain has an admissible positive definite regularization.",
+      "quantifiers": "For every support-ordered semidefinite pair at a fixed eligible dimension and parameters, apply the positive definite assertion to each ε > 0.",
+      "scope_and_credit": "Hiai fixes the support-ordered domain and gives the limit in §2, p. 5. The frozen Lean target uses the equivalent positive definite assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4462965e758b6d2b629c085a1202c392ac4d560599c0832c59d5537a9e1eb4c2",
+  "repository": "lean4human/L4H-20261209-080817-9389-HiaiSpectralGeometricRenyi",
+  "reviewer_operation": "site-review-_AWBCH-F0I0DS2LlklBPLofegITYorpn2qkCPbMr-R0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen positive proposition spells out the universal comparison suggested in Hiai’s Problem 3.5. The eight clauses cover the shared real weight, two positive powers, all positive finite complex dimensions, positive definiteness, every spectral power and mean, the ordered prefix products and equal determinant, and the restriction to positive definite inputs. Proposition 2.1(2) makes this restriction equivalent to the paper’s support-ordered domain through positive regularization and continuity. Theorem 3.4(1) belongs to Hiai and proves the sufficient range p ≤ αq. The unrestricted comparison is refuted by the distinct fixed TrureTuring declaration at the first eigenvalue in dimension two.",
+  "source_digest": "deae509654bbb33a2e2fa23795197cd4bad597edac98caa3e4fe1332614dd2d4",
+  "target_id": "proposition"
+}
