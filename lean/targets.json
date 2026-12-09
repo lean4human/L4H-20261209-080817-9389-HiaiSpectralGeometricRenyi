@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-080817-9389-HiaiSpectralGeometricRenyi",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(A,B\\) be positive definite complex \\(n\\times n\\) matrices. Define\n\\[\n\\begin{aligned}\nX\\#_\\alpha Y &= X^{1/2}(X^{-1/2}YX^{-1/2})^\\alpha X^{1/2},\n\\qquad \\#=\\#_{1/2},\\\\\nF_\\alpha(X,Y)&=(X^{-1}\\#Y)^\\alpha X(X^{-1}\\#Y)^\\alpha,\\\\\nSG_{\\alpha,p}(A,B)&=F_\\alpha(A^p,B^p)^{1/p},\\\\\nR_{\\alpha,q}(A,B)&=\\bigl(A^{(1-\\alpha)q/2}B^{\\alpha q}A^{(1-\\alpha)q/2}\\bigr)^{1/q}.\n\\end{aligned}\n\\]\nFor each \\(\\alpha>1\\), does \\[SG_{\\alpha,p}(A,B)\\prec_{\\log} R_{\\alpha,q}(A,B)\\] hold for every \\(p,q>0\\), in every dimension \\(n\\geq1\\) and for all such \\(A,B\\)? Here \\(X\\prec_{\\log}Y\\) means\n\\[\\prod_{i=1}^{k}\\lambda_i(X)\\leq\\prod_{i=1}^{k}\\lambda_i(Y)\\quad(1\\leq k\\leq n),\\qquad \\det X=\\det Y.\\]\nThe eigenvalues \\(\\lambda_i\\) are listed in decreasing order with multiplicity.",
+          "title": "Hiai’s Problem 3.5 on log-majorization of the spectral geometric mean by the Rényi mean",
+          "value": "Determines whether the restriction in Theorem 3.4(1) can be removed from the comparison of these two matrix means."
+        },
+        "zh": {
+          "statement": "设 \\(A,B\\) 为 \\(n\\times n\\) 复正定矩阵。定义\n\\[\n\\begin{aligned}\nX\\#_\\alpha Y &= X^{1/2}(X^{-1/2}YX^{-1/2})^\\alpha X^{1/2},\n\\qquad \\#=\\#_{1/2},\\\\\nF_\\alpha(X,Y)&=(X^{-1}\\#Y)^\\alpha X(X^{-1}\\#Y)^\\alpha,\\\\\nSG_{\\alpha,p}(A,B)&=F_\\alpha(A^p,B^p)^{1/p},\\\\\nR_{\\alpha,q}(A,B)&=\\bigl(A^{(1-\\alpha)q/2}B^{\\alpha q}A^{(1-\\alpha)q/2}\\bigr)^{1/q}.\n\\end{aligned}\n\\]\n对于每个 \\(\\alpha>1\\)，下列对数主序关系\\[SG_{\\alpha,p}(A,B)\\prec_{\\log} R_{\\alpha,q}(A,B)\\]是否对所有 \\(p,q>0\\)、所有维数 \\(n\\geq1\\) 和所有这样的 \\(A,B\\) 成立？这里 \\(X\\prec_{\\log}Y\\) 表示\n\\[\\prod_{i=1}^{k}\\lambda_i(X)\\leq\\prod_{i=1}^{k}\\lambda_i(Y)\\quad(1\\leq k\\leq n),\\qquad \\det X=\\det Y.\\]\n特征值 \\(\\lambda_i\\) 按非增顺序排列并计重数。",
+          "title": "Hiai 问题 3.5：谱几何均值与 Rényi 均值的对数主序",
+          "value": "判定比较这两个矩阵均值时，能否去掉 Theorem 3.4(1) 的参数限制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fumio Hiai"
+        ],
+        "locator": "§3.1, Problem 3.5, p. 13. Definitions in §2, Eqs. (2.1), (2.3), (2.4), (2.7), p. 4. Log-majorization in §2, p. 7.",
+        "path": "README.md",
+        "prior_credit": "Hiai poses the unrestricted comparison in Problem 3.5 and proves the sufficient range p ≤ αq in Theorem 3.4(1). TrureTuring constructs positive definite complex 2 × 2 counterexamples for every p > αq with α > 1 and q > 0. Its public theorem refutes the unrestricted comparison using the k = 1 inequality at α = 2, p = 3, q = 1.",
+        "revision": "7a3cb3b272ebb6dc6262bba14b7974cd40890701",
+        "sha256": "deae509654bbb33a2e2fa23795197cd4bad597edac98caa3e4fe1332614dd2d4"
+      },
+      "state": "preparing",
+      "target_digest": "f11830397315c18e1f3918a25fddb27ead4768baacfe3e3b68d43a4dd415c020"
+    }
+  }
 }
