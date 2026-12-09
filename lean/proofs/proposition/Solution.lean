@@ -7,4 +7,6 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
   apply D5.S3.Quantum.Matrix.HiaiSpectralGeometricRenyi.result
   intro α p q hα hp hq A B hA hB hS hR
   have hFirst := (h α p q hα hp hq 2 (by decide) A B hA hB hS hR).1 1 (by decide)
-  simpa only [Fin.prod_univ_one] using hFirst
+  have hZero : Fin.castLE (show 1 ≤ Fintype.card (Fin 2) by decide) (0 : Fin 1) =
+      (0 : Fin (Fintype.card (Fin 2))) := by decide
+  simpa only [Fin.prod_univ_one, hZero] using hFirst
