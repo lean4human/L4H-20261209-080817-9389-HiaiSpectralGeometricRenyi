@@ -9,4 +9,5 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
   have hFirst := (h α p q hα hp hq 2 (by decide) A B hA hB hS hR).1 1 (by decide)
   have hZero : Fin.castLE (show 1 ≤ Fintype.card (Fin 2) by decide) (0 : Fin 1) =
       (0 : Fin (Fintype.card (Fin 2))) := by decide
-  simpa only [Fin.prod_univ_one, hZero] using hFirst
+  simp only [Fin.prod_univ_one, hZero] at hFirst
+  exact hFirst
