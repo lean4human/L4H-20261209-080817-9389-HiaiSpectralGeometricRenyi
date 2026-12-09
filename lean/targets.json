@@ -24,6 +24,30 @@
           "value": "判定比较这两个矩阵均值时，能否去掉 Theorem 3.4(1) 的参数限制。"
         }
       },
+      "review": {
+        "boundary_cases": "The inequalities α > 1, p > 0 and q > 0 are strict, and n = 1 is included. The empty eigenvalue product added by k = 0 is 1 on both sides. The k = n product is fixed by the determinant equality.",
+        "correspondence": {
+          "conclusion": "For every such choice, each product of the k largest eigenvalues of SG is at most the corresponding product for R for 1 ≤ k ≤ n, and the determinants agree.",
+          "correspondence": "The exact frozen README records the spectral powers, bounds, direction, determinant condition and passage from positive definite pairs to support-ordered positive semidefinite pairs. The exact Lean target uses those powers and all positive finite dimensions. Proposition 2.1(2) and continuity of ordered Hermitian eigenvalues and the determinant justify the domain equivalence.",
+          "definitions": "Section 2 equations (2.1), (2.3), (2.4) and (2.7) give the weighted geometric mean, the weighted spectral geometric mean and its quasi-extension, and the Rényi mean. Section 2, p. 7 gives the ordered eigenvalue products and determinant equality.",
+          "hypotheses": "One real α > 1 is shared by the two means. The independent real p and q are positive. The finite dimension n is positive and A, B are complex positive definite matrices. Positivity supplies both Hermitian witnesses.",
+          "reviewer": "site-review-_AWBCH-F0I0DS2LlklBPLofegITYorpn2qkCPbMr-R0",
+          "scope": "Hiai poses the unrestricted comparison and gives the sufficient range p ≤ αq in Theorem 3.4(1). Theorem 3.4(2) handles the reverse comparison. The fixed TrureTuring theorem refutes the unrestricted top-eigenvalue consequence. Problem 3.20 concerns a different right-hand mean, LE.",
+          "source_statement": "Fumio Hiai, arXiv:2510.04691v3, §3.1, Problem 3.5, p. 13, asks about SG on the left and R on the right for α > 1 and all p, q > 0. Section 6(1) confirms the quantification over all matrix pairs."
+        },
+        "dependencies": "The target imports Mathlib for the matrix inverse, continuous functional calculus, sorted Hermitian eigenvalues, finite products and determinant. Proposition 2.1(2) supplies the source-domain extension. The separate Solution.lean cites TrureTuring at 837f9c718ae0607cf45876459311ba4677717d22.",
+        "domains": "Real α, p and q and pairs of positive definite complex matrices indexed by Fin n, for every n ≥ 1. Positive definite pairs have full support. The comparison extends to the source domain of semidefinite pairs with s(A) ≥ s(B).",
+        "evidence": {
+          "audit_sha256": "467d850c16045f6426498a1df497b0959742c58309acb817cd856c95511dc8c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4462965e758b6d2b629c085a1202c392ac4d560599c0832c59d5537a9e1eb4c2"
+        },
+        "nonvacuity": "For any n ≥ 1, the pair A = B = I is admissible, and both outputs are I. Every admissible pair gives positive definite outputs by positive spectral powers and invertible congruences, so the Hermitian proof arguments exist on the entire domain.",
+        "preparer": "site-publication-7a3cb3b272ebb6dc6262bba14b7974cd40890701",
+        "reviewer": "site-review-_AWBCH-F0I0DS2LlklBPLofegITYorpn2qkCPbMr-R0",
+        "source_sha256": "deae509654bbb33a2e2fa23795197cd4bad597edac98caa3e4fe1332614dd2d4",
+        "target_digest": "f11830397315c18e1f3918a25fddb27ead4768baacfe3e3b68d43a4dd415c020"
+      },
       "source": {
         "authors": [
           "Fumio Hiai"
@@ -34,7 +58,7 @@
         "revision": "7a3cb3b272ebb6dc6262bba14b7974cd40890701",
         "sha256": "deae509654bbb33a2e2fa23795197cd4bad597edac98caa3e4fe1332614dd2d4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f11830397315c18e1f3918a25fddb27ead4768baacfe3e3b68d43a4dd415c020"
     }
   }
